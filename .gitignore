@@ -1,0 +1,33 @@
+# 运行时二进制和第三方依赖不进仓库，用 tools/fetch_runtime.py 获取
+runtime/
+runtime.tmp/
+.runtime-cache/
+release/
+dist/
+*.zip
+*.exe
+*.dll
+*.pyd
+*.whl
+
+# Python 缓存
+__pycache__/
+*.pyc
+.venv/
+
+# 密钥与个人配置
+.rule-explainer-api.json
+api_config.json
+.env
+
+# 出片结果（示例目录除外）
+规则视频/
+.过程文件/
+*.mp4
+!examples/**/*.mp4
+错误日志.txt
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
+*.part

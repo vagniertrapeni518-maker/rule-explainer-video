@@ -1,0 +1,352 @@
+{
+ "meta": {
+  "code": "02",
+  "title": "火锅英雄",
+  "players": "每队9人，6男3女",
+  "total": 9,
+  "female": 3,
+  "intro": "火锅英雄，每队九人，六男三女，三人一组。",
+  "theme": "orange"
+ },
+ "field": {
+  "zones": [
+   {
+    "id": "start",
+    "label": "起点",
+    "kind": "start",
+    "shape": "rect",
+    "x": 24,
+    "y": 56,
+    "size": 16,
+    "color": "blue",
+    "queue": "down"
+   },
+   {
+    "id": "disc",
+    "label": "充气圆盘",
+    "kind": "source",
+    "shape": "circle",
+    "x": 55,
+    "y": 46,
+    "size": 32,
+    "color": "yellow"
+   },
+   {
+    "id": "target",
+    "label": "指定区域",
+    "kind": "target",
+    "shape": "rect",
+    "x": 24,
+    "y": 27,
+    "size": 20,
+    "color": "green"
+   }
+  ],
+  "groups": [
+   {
+    "id": "g1",
+    "label": "第一组",
+    "zone": "start",
+    "count": 3,
+    "female": 1,
+    "formation": "cluster",
+    "color": "purple"
+   },
+   {
+    "id": "g2",
+    "label": "第二组",
+    "zone": "start",
+    "count": 3,
+    "female": 1,
+    "formation": "cluster",
+    "color": "green"
+   },
+   {
+    "id": "g3",
+    "label": "第三组",
+    "zone": "start",
+    "count": 3,
+    "female": 1,
+    "formation": "cluster",
+    "color": "teal"
+   }
+  ],
+  "props": [
+   {
+    "id": "drum",
+    "label": "充气鼓",
+    "role": "container",
+    "shape": "ring",
+    "color": "orange",
+    "colors": [
+     "orange",
+     "yellow"
+    ],
+    "count": 1,
+    "at": "start",
+    "size": 14
+   },
+   {
+    "id": "vegetables",
+    "label": "蔬菜抱枕",
+    "role": "item",
+    "shape": "oval",
+    "color": "green",
+    "colors": [
+     "green",
+     "orange",
+     "red",
+     "purple",
+     "yellow"
+    ],
+    "count": 30,
+    "at": "disc",
+    "size": 3
+   },
+   {
+    "id": "pillar",
+    "label": "充气柱",
+    "role": "obstacle",
+    "shape": "pillar",
+    "color": "orange",
+    "count": 1,
+    "at": "disc",
+    "size": 7
+   }
+  ]
+ },
+ "meter": {
+  "counter": {
+   "label": "已放入抱枕",
+   "unit": "个",
+   "total": 15
+  },
+  "timer": true
+ },
+ "steps": [
+  {
+   "heading": "认识赛道",
+   "narration": "赛道中央是充气圆盘，里面放着不同种类的蔬菜抱枕。",
+   "rule_index": 0,
+   "actions": [
+    {
+     "op": "highlight",
+     "target": "disc",
+     "text": "充气圆盘"
+    },
+    {
+     "op": "highlight",
+     "target": "vegetables",
+     "text": "多种蔬菜抱枕"
+    }
+   ]
+  },
+  {
+   "heading": "分组就位",
+   "narration": "第一组抬起充气鼓，另外两组在后面依次排好。",
+   "rule_index": 1,
+   "actions": [
+    {
+     "op": "hold",
+     "who": "g1",
+     "prop": "drum"
+    },
+    {
+     "op": "highlight",
+     "target": "g2",
+     "text": "第二组候场"
+    },
+    {
+     "op": "highlight",
+     "target": "g3",
+     "text": "第三组候场"
+    }
+   ]
+  },
+  {
+   "heading": "赛前抽签",
+   "narration": "比赛前，每组抽签确定要拿的蔬菜抱枕。",
+   "rule_index": 2,
+   "actions": [
+    {
+     "op": "signal",
+     "text": "赛前抽签"
+    },
+    {
+     "op": "tag",
+     "who": [
+      "g1",
+      "g2",
+      "g3"
+     ],
+     "text": "已抽签"
+    }
+   ]
+  },
+  {
+   "heading": "抬鼓取物",
+   "narration": "裁判发令，第一组抬鼓到圆盘处，按抽签结果拿取对应的抱枕，最多五个，放入鼓内。",
+   "rule_index": 3,
+   "actions": [
+    {
+     "op": "signal",
+     "text": "裁判发令"
+    },
+    {
+     "op": "timer",
+     "state": "start"
+    },
+    {
+     "op": "move",
+     "who": "g1",
+     "to": "disc",
+     "path": "straight",
+     "w": 2
+    },
+    {
+     "op": "highlight",
+     "target": "vegetables",
+     "text": "按抽签结果拿取"
+    },
+    {
+     "op": "highlight",
+     "target": "drum",
+     "text": "最多5个"
+    },
+    {
+     "op": "pick",
+     "who": "g1",
+     "item": "vegetables",
+     "from": "disc",
+     "into": "drum",
+     "count": 5,
+     "w": 2
+    }
+   ]
+  },
+  {
+   "heading": "返回放置",
+   "narration": "抬鼓返回，把拿到的抱枕放进指定区域。",
+   "rule_index": 3,
+   "actions": [
+    {
+     "op": "move",
+     "who": "g1",
+     "to": "target",
+     "path": "straight",
+     "w": 2
+    },
+    {
+     "op": "drop",
+     "who": "g1",
+     "item": "vegetables",
+     "to": "target",
+     "count": 5,
+     "score": true
+    }
+   ]
+  },
+  {
+   "heading": "交鼓接力",
+   "narration": "第一组把鼓交给第二组，后面两组依次接力。十五个对应的抱枕全部放入指定区域，计时结束。",
+   "rule_index": 4,
+   "actions": [
+    {
+     "op": "handoff",
+     "from": "g1",
+     "to": "g2",
+     "prop": "drum",
+     "w": 1.5
+    },
+    {
+     "op": "done",
+     "who": "g1"
+    },
+    {
+     "op": "repeat",
+     "each": [
+      "g2",
+      "g3"
+     ],
+     "actions": [
+      {
+       "op": "move",
+       "who": "$cur",
+       "to": "disc",
+       "path": "straight"
+      },
+      {
+       "op": "pick",
+       "who": "$cur",
+       "item": "vegetables",
+       "from": "disc",
+       "into": "drum",
+       "count": 5
+      },
+      {
+       "op": "move",
+       "who": "$cur",
+       "to": "target",
+       "path": "straight"
+      },
+      {
+       "op": "drop",
+       "who": "$cur",
+       "item": "vegetables",
+       "to": "target",
+       "count": 5,
+       "score": true
+      },
+      {
+       "op": "handoff",
+       "from": "$cur",
+       "to": "$next",
+       "prop": "drum"
+      }
+     ]
+    },
+    {
+     "op": "timer",
+     "state": "stop"
+    },
+    {
+     "op": "signal",
+     "text": "15个全部放入"
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "ranking": "按完成比赛的用时从短到长排名。",
+  "points": [
+   "按抽签结果拿取对应抱枕",
+   "每组最多拿取5个",
+   "15个全部放入指定区域后停表"
+  ],
+  "narration": "最终按完成比赛的用时排名，用时越短，名次越靠前。"
+ },
+ "rules": [
+  "赛道中央为充气圆盘，内放有不同种类的蔬菜抱枕；",
+  "每队9人，3人为一组，第一组人员抬起充气鼓，其余两组排列在后；",
+  "比赛前每组队员抽取需要拿取的抱枕；",
+  "裁判发令后，第一组队员抬起充气鼓到圆盘处最多拿取5个对应的蔬菜抱枕放入充气鼓内返回并将拿取到的抱枕放置到指定区域；",
+  "第一组完成以上动作后将鼓交至第二组队员，依次类推直至15个对应的抱枕全部放入指定区域时计时结束，最终根据完成比赛时间的长短进行排名。"
+ ],
+ "source": {
+  "image": "项目页.png",
+  "photo_box": [
+   0.142,
+   0.112,
+   0.783,
+   0.585
+  ]
+ },
+ "output": {
+  "layouts": [
+   "h",
+   "v"
+  ],
+  "music": true,
+  "voice": "female"
+ }
+}

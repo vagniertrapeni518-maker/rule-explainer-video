@@ -1,0 +1,186 @@
+{
+ "meta": {
+  "code": "01",
+  "title": "同心鼓",
+  "players": "每队8人",
+  "total": 8,
+  "female": 3,
+  "intro": "同心鼓，每队八个人，大家一起配合把球颠起来。",
+  "theme": "red"
+ },
+ "rules": [
+  "8名队员围成一圈，每人拉住一根鼓绳。",
+  "把球放在鼓面中央。",
+  "队员同时拉绳把球颠起，连续颠球10次。",
+  "用时最少的队伍获胜。"
+ ],
+ "source": {
+  "image": "",
+  "photo_box": null
+ },
+ "output": {
+  "layouts": [
+   "h",
+   "v"
+  ],
+  "music": true,
+  "voice": "female"
+ },
+ "field": {
+  "zones": [
+   {
+    "id": "c",
+    "label": "比赛区",
+    "kind": "start",
+    "shape": "circle",
+    "x": 50,
+    "y": 50,
+    "size": 30,
+    "color": "orange",
+    "anchor": "center"
+   }
+  ],
+  "groups": [
+   {
+    "id": "t",
+    "label": "全队",
+    "zone": "c",
+    "count": 8,
+    "female": 3,
+    "formation": "cluster",
+    "color": "blue"
+   }
+  ],
+  "props": [
+   {
+    "id": "d",
+    "label": "同心鼓",
+    "role": "container",
+    "shape": "drum",
+    "color": "red",
+    "colors": [
+     "red",
+     "yellow"
+    ],
+    "at": "c",
+    "size": 14
+   },
+   {
+    "id": "b",
+    "label": "球",
+    "role": "item",
+    "shape": "ball",
+    "color": "yellow",
+    "count": 1,
+    "at": "c"
+   }
+  ]
+ },
+ "meter": {
+  "counter": {
+   "label": "颠球次数",
+   "unit": "次",
+   "total": 10
+  },
+  "timer": true
+ },
+ "steps": [
+  {
+   "heading": "围成一圈",
+   "narration": "八名队员围着同心鼓站成一圈，每个人都拉住属于自己的一根鼓绳。",
+   "rule_index": 0,
+   "actions": [
+    {
+     "op": "hold",
+     "who": "t",
+     "prop": "d"
+    },
+    {
+     "op": "highlight",
+     "target": "t",
+     "text": "一人一根绳"
+    }
+   ]
+  },
+  {
+   "heading": "放上小球",
+   "narration": "接着把小球轻轻放到同心鼓鼓面的正中间，大家站稳做好准备。",
+   "rule_index": 1,
+   "actions": [
+    {
+     "op": "pick",
+     "who": "t",
+     "item": "b",
+     "from": "c",
+     "into": "d",
+     "count": 1
+    },
+    {
+     "op": "highlight",
+     "target": "b",
+     "text": "球放正中"
+    }
+   ]
+  },
+  {
+   "heading": "发令起球",
+   "narration": "听到裁判发令以后，计时开始，大家同时拉绳，把球一下一下地颠起来。",
+   "rule_index": 2,
+   "actions": [
+    {
+     "op": "signal",
+     "text": "裁判发令"
+    },
+    {
+     "op": "timer",
+     "state": "start"
+    },
+    {
+     "op": "perform",
+     "who": "t",
+     "prop": "d",
+     "item": "b",
+     "style": "bounce",
+     "count": 2,
+     "score": true,
+     "text": "同时拉绳"
+    }
+   ]
+  },
+  {
+   "heading": "连续颠球",
+   "narration": "保持同一个节奏，一上一下地默契配合，等连续颠满十次，计时结束。",
+   "rule_index": 2,
+   "actions": [
+    {
+     "op": "perform",
+     "who": "t",
+     "prop": "d",
+     "item": "b",
+     "style": "bounce",
+     "count": 8,
+     "score": true,
+     "text": "连续颠球",
+     "w": 4
+    },
+    {
+     "op": "timer",
+     "state": "stop"
+    },
+    {
+     "op": "signal",
+     "text": "完成10次"
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "ranking": "用时最少的队伍获胜",
+  "points": [
+   "每人拉住一根绳",
+   "同时用力",
+   "连续颠球10次"
+  ],
+  "narration": "最后按照用时来排名，用时最少的队伍就是获胜的一方。"
+ }
+}

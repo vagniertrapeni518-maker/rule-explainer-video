@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}</style></head><body><canvas id="c"></canvas>
+<script src="/render.js"></script>
+<script>
+(async()=>{
+ const q=new URLSearchParams(location.search), job=q.get('job');
+ const B='/job/'+job;
+ try{
+  const J=await (await fetch(B+'/info')).json();
+  await setup(J.scene,J.w,J.h);
+  if(J.stills){for(const [i,t] of J.stills.entries()){frame(t);const b=await new Promise(r=>cv.toBlob(r,'image/png'));await fetch(B+'/still?i='+i,{method:'POST',body:b})}}
+  else{for(let i=J.i0;i<J.i1;){const parts=[],len=[];const e=Math.min(J.i1,i+8);
+    for(;i<e;i++){frame(i/J.fps);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));parts.push(b);len.push(b.size)}
+    const r=await fetch(B+'/frame?n='+len.join(','),{method:'POST',body:new Blob(parts)});if(!r.ok)throw new Error('frame rejected')}}
+  await fetch(B+'/done',{method:'POST',body:'ok'});
+ }catch(e){await fetch('/job/'+job+'/fail',{method:'POST',body:String(e&&e.stack||e)})}
+})();
+</script></body></html>
