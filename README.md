@@ -42,7 +42,7 @@
 
 ## 安装（三步）
 
-1. **下载。** 打开 [Releases](https://github.com/vagniertrapeni518-maker/rule-explainer-video/releases/latest)，下载 `rule-explainer-video-1.1.0-windows.zip`。不要用 Code 按钮里的「Download ZIP」，那个只是源码，没有运行环境。
+1. **下载。** 打开 [Releases](https://github.com/vagniertrapeni518-maker/rule-explainer-video/releases/latest)，下载 `rule-explainer-video-1.1.0-windows.zip`。不要用 Code 按钮里的「Download ZIP」，那个只是源码，没有运行环境。国内无法访问 GitHub 时可向发布人索取安装包。
 2. **放到位。** 解压后，把里面的 `rule-explainer-video` 文件夹整个放进 `%USERPROFILE%\.workbuddy\skills`（没有 skills 文件夹就新建一个）。放好后层级是这样，不要多套一层：
 
    ```text
